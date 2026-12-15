@@ -42,8 +42,14 @@ langs.forEach(lang => {
 
         // ナビゲーションのリンクを、その言語ディレクトリ配下のルート相対パスにする
         content = content.replace(/href="\/"/g, `href="/${lang}/"`);
+        content = content.replace(/href="\/#download"/g, `href="/${lang}/#download"`);
         content = content.replace(/href="\/support\/"/g, `href="/${lang}/support/"`);
         content = content.replace(/href="\/privacy\/"/g, `href="/${lang}/privacy/"`);
+
+        // 画面の写真は日本語版と英語版の2組。日本語以外のページには英語の画面を載せる
+        if (lang !== 'ja') {
+            content = content.replace(/\/assets\/images\/ja\//g, '/assets/images/en/');
+        }
 
         const outPath = path.join(lang, page.out);
         fs.mkdirSync(path.dirname(outPath), { recursive: true });

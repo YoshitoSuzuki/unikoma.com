@@ -6,22 +6,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n="page_title_support">サポート - UniKoma</title>
   <script src="/assets/js/translations.js"></script>
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" type="image/png" href="/assets/icons/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+  <link rel="shortcut icon" href="/assets/icons/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/assets/css/style.css?v=2">
 </head>
 
 <body>
   <header>
     <div class="container">
-      <h1 class="logo">UniKoma</h1>
-      <nav>
-        <ul>
-          <li><a href="/" data-i18n="nav_home">ホーム</a></li>
-          <li><a href="/support/" class="active" data-i18n="nav_support">サポート</a></li>
-          <li><a href="/privacy/" data-i18n="nav_privacy">プライバシー</a></li>
-        </ul>
+      <a class="logo" href="/"><img src="/assets/icons/apple-touch-icon.png" alt=""><span>UniKoma</span></a>
+      <nav class="site-nav">
+        <a href="/" data-i18n="nav_home">ホーム</a>
+        <a href="/support/" class="active" aria-current="page" data-i18n="nav_support">サポート</a>
+        <a href="/privacy/" data-i18n="nav_privacy">プライバシー</a>
       </nav>
-
-      <select id="lang-select" class="lang-selector">
+      <select id="lang-select" class="lang-selector" aria-label="Language">
         <option value="ja">日本語</option>
         <option value="en-US">English (US)</option>
         <option value="en-GB">English (UK)</option>
@@ -30,20 +31,15 @@
         <option value="zh-CN">简体中文</option>
         <option value="zh-TW">繁體中文</option>
       </select>
-
-      <div class="hamburger">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
+      <a class="header-cta" href="/#download" data-i18n="nav_download">ダウンロード</a>
+      <button class="hamburger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </header>
-
-  <div class="mobile-nav">
+  <nav class="mobile-nav">
     <a href="/" data-i18n="nav_home">ホーム</a>
-    <a href="/support/" data-i18n="nav_support">サポート</a>
+    <a href="/support/" class="active" data-i18n="nav_support">サポート</a>
     <a href="/privacy/" data-i18n="nav_privacy">プライバシー</a>
-  </div>
+  </nav>
 
   <main class="page-content">
     <div class="container">
@@ -156,12 +152,15 @@
 
   <footer>
     <div class="container">
-      <p>&copy; 2026 <a href="https://yoshito.me">Yoshito Suzuki.</a>
-        <span data-i18n="footer_copy">All rights reserved.</span>
-      </p>
+      <div class="footer-links">
+        <a href="/support/" data-i18n="nav_support">サポート</a>
+        <a href="/privacy/" data-i18n="nav_privacy">プライバシー</a>
+        <a href="https://yoshito.me/apps/" data-i18n="footer_other">ほかのアプリ</a>
+      </div>
+      <p>&copy; 2026 <a href="https://yoshito.me/portfolio/">Yoshito Suzuki</a></p>
     </div>
   </footer>
-  <script src="/assets/js/script.js"></script>
+  <script src="/assets/js/script.js?v=2"></script>
 </body>
 
 </html>

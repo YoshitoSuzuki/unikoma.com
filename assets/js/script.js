@@ -3,15 +3,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // ハンバーガーメニューの開閉
     const hamburger = document.querySelector('.hamburger');
     const mobileNav = document.querySelector('.mobile-nav');
-
-    if (hamburger) {
-        hamburger.addEventListener('click', () => {
-            if (mobileNav.style.display === 'block') {
-                mobileNav.style.display = 'none';
-            } else {
-                mobileNav.style.display = 'block';
-            }
-        });
+    if (hamburger && mobileNav) {
+        const setOpen = (open) => {
+            mobileNav.classList.toggle('open', open);
+            hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+        hamburger.addEventListener('click', () => setOpen(!mobileNav.classList.contains('open')));
+        mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
     }
 
     // FAQのアコーディオン（開閉）
@@ -23,17 +21,6 @@ document.addEventListener('DOMContentLoaded', () => {
             answer.classList.toggle('open');
         });
     });
-
-    // お問い合わせフォーム送信時の動作（デモ）
-    const contactForm = document.getElementById('contactForm');
-    
-    if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            alert('お問い合わせありがとうございます。\n（※これはデモサイトのため実際には送信されません）');
-            contactForm.reset();
-        });
-    }
 
     /* =========================================
        多言語対応（ローカライズ）の処理（URL連動型）
@@ -98,6 +85,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     el.innerHTML = data[key];
                 }
             }
+        });
+
+        // 画像の代替テキスト（data-i18n-alt）
+        document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+            const key = el.getAttribute('data-i18n-alt');
+            if (data[key]) el.alt = data[key];
         });
 
         // <html>タグのlang属性も更新
