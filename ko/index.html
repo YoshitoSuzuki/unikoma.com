@@ -4,13 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="page_title_index">UniKoma - 大学生活をスマートに管理</title>
+  <title data-i18n="page_title_index">UniKoma - 大学生のための時間割アプリ</title>
   <meta name="description"
-    content="大学生のためのシンプルで使いやすい時間割アプリ「UniKoma」。出欠管理、シラバス連携、土曜授業や7・8限にも対応。あなたのキャンパスライフをスマートにサポートします。">
-  <meta property="og:title" content="UniKoma - 大学生活をスマートに管理">
-  <meta property="og:description" content="シンプルで使いやすい時間割アプリ。出欠管理やシラバス連携でキャンパスライフをサポートします。">
+    content="大学生のための時間割アプリ「UniKoma」。今日の授業と今の時限がひと目でわかる時間割、ワンタップの出欠記録、期限ごとに分かれた課題の一覧、ウィジェット。アカウント登録不要で、すべての機能を無料で使えます。">
+  <meta property="og:title" content="UniKoma - 大学生のための時間割アプリ">
+  <meta property="og:description" content="時間割も出欠も課題も、UniKoma ひとつで。アカウント登録不要で、すべての機能を無料で使えます。">
   <meta property="og:url" content="https://unikoma.com">
-  <meta property="og:image" content="https://unikoma.com/icon.png">
+  <meta property="og:image" content="https://unikoma.com/assets/icons/icon.png">
   <meta property="og:type" content="website">
 
   <script src="/assets/js/translations.js"></script>
@@ -19,28 +19,22 @@
   <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
   <link rel="shortcut icon" href="/assets/icons/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
-
   <meta name="apple-mobile-web-app-title" content="UniKoma" />
-
   <link rel="manifest" href="/site.webmanifest" />
 
-  <link rel="stylesheet" href="/assets/css/style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=2">
 </head>
 
 <body>
   <header>
     <div class="container">
-      <h1 class="logo">UniKoma</h1>
-      <nav>
-        <ul>
-          <li><a href="/ko/" data-i18n="nav_home">ホーム</a></li>
-          <li><a href="/ko/support/" data-i18n="nav_support">サポート</a></li>
-          <li><a href="/ko/privacy/" data-i18n="nav_privacy">プライバシー</a></li>
-        </ul>
+      <a class="logo" href="/ko/"><img src="/assets/icons/apple-touch-icon.png" alt=""><span>UniKoma</span></a>
+      <nav class="site-nav">
+        <a href="/ko/" class="active" aria-current="page" data-i18n="nav_home">ホーム</a>
+        <a href="/ko/support/" data-i18n="nav_support">サポート</a>
+        <a href="/ko/privacy/" data-i18n="nav_privacy">プライバシー</a>
       </nav>
-
-      <select id="lang-select" class="lang-selector">
+      <select id="lang-select" class="lang-selector" aria-label="Language">
         <option value="ja">日本語</option>
         <option value="en-US">English (US)</option>
         <option value="en-GB">English (UK)</option>
@@ -49,101 +43,183 @@
         <option value="zh-CN">简体中文</option>
         <option value="zh-TW">繁體中文</option>
       </select>
-
-      <div class="hamburger">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
+      <a class="header-cta" href="#download" data-i18n="nav_download">ダウンロード</a>
+      <button class="hamburger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </header>
-
-  <div class="mobile-nav">
-    <a href="/ko/" data-i18n="nav_home">ホーム</a>
+  <nav class="mobile-nav">
+    <a href="/ko/" class="active" data-i18n="nav_home">ホーム</a>
     <a href="/ko/support/" data-i18n="nav_support">サポート</a>
     <a href="/ko/privacy/" data-i18n="nav_privacy">プライバシー</a>
-  </div>
+  </nav>
 
   <main>
     <section class="hero">
       <div class="container hero-content">
         <div class="hero-text">
-          <h2 data-i18n="hero_title">大学生活のすべてを、<br>これひとつで。</h2>
-          <p data-i18n="hero_desc">シンプルで使いやすい時間割アプリ。出欠管理からシラバス確認まで、あなたのキャンパスライフを強力にサポートします。</p>
-
-          <div data-i18n="app_store_badge" style="display: inline-block;">
-            <a href="https://apps.apple.com/jp/app/unikoma/id6759209504" style="display: inline-block;">
-              <img
-                src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ja-jp?releaseDate=1771372800"
-                alt="App Storeでダウンロード"
-                style="width: 223px; height: 82px; vertical-align: middle; object-fit: contain;" />
-            </a>
+          <span class="eyebrow" data-i18n="hero_eyebrow">大学生のための時間割アプリ</span>
+          <h1 data-i18n="hero_title">時間割も出欠も課題も、<br><em>UniKoma</em> ひとつで。</h1>
+          <p class="hero-lead" data-i18n="hero_lead">授業を登録すると、今日の授業と今の時限がひと目でわかります。出欠の記録、課題の期限の管理、シラバスの保存まで、大学生活に必要なことをこのアプリにまとめられます。</p>
+          <div class="store-links">
+            <span class="app-store" data-i18n="app_store_badge"><a href="https://apps.apple.com/jp/app/unikoma/id6759209504"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ja-jp?releaseDate=1771372800" alt="App Storeでダウンロード"></a></span>
           </div>
-
+          <ul class="hero-points">
+            <li data-i18n="hero_point1">アカウント登録不要</li>
+            <li data-i18n="hero_point2">すべての機能が無料</li>
+            <li data-i18n="hero_point3">iPhone・iPad</li>
+          </ul>
         </div>
-        <div class="hero-image">
-          <div class="app-icon-placeholder">
-            <img src="/assets/icons/icon.png" alt="Koma App Icon">
+        <div class="hero-phones" aria-hidden="true">
+          <div class="phone"><img src="/assets/images/en/timetable.webp" width="600" height="1304" alt=""></div>
+          <div class="phone"><img src="/assets/images/en/assignments.webp" width="600" height="1304" alt=""></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="sec_title">大学ごとに違う時間割にも、<br>そのまま合わせられます</h2>
+          <p data-i18n="sec_desc">時限の数も各時限の時刻も自由に変えられるので、どの大学でも使えます。</p>
+        </div>
+
+        <div class="feature-row">
+          <div class="feature-shot">
+            <div class="phone"><img src="/assets/images/en/timetable.webp" width="600" height="1304" data-i18n-alt="alt_timetable" alt="授業ごとに色分けした1週間の時間割" loading="lazy"></div>
+          </div>
+          <div class="feature-text">
+            <div class="num" data-i18n="f1_num">01 時間割</div>
+            <h3 data-i18n="f1_title">今日の授業と今の時限が、<br>ひと目でわかる</h3>
+            <p data-i18n="f1_desc">今日の曜日と今の時限を色で示し、休み時間には今の時刻の位置に線を引きます。授業ごとに色を付けて、見やすい時間割を作れます。</p>
+            <ul class="checks">
+              <li data-i18n="f1_c1">4限から8限まで表示し、土曜日の表示も切り替え</li>
+              <li data-i18n="f1_c2">2コマ以上続く授業や、コマの間の授業（L限）にも対応</li>
+              <li data-i18n="f1_c3">マス目の色と文字の色を授業ごとに設定</li>
+              <li data-i18n="f1_c4">登録した授業の合計単位数を表示</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="feature-row">
+          <div class="feature-shot">
+            <div class="phone"><img src="/assets/images/en/detail.webp" width="600" height="1304" data-i18n-alt="alt_detail" alt="出席・欠席・遅刻の回数と記録ボタンが並んだ授業の画面" loading="lazy"></div>
+          </div>
+          <div class="feature-text green">
+            <div class="num" data-i18n="f2_num">02 出欠</div>
+            <h3 data-i18n="f2_title">出席・欠席・遅刻を<br>ワンタップで記録</h3>
+            <p data-i18n="f2_desc">授業の画面のボタンを押すだけで出欠を記録でき、これまでの回数を数えて表示します。あと何回休めるかをすぐに確かめられます。</p>
+            <ul class="checks">
+              <li data-i18n="f2_c1">出席・欠席・遅刻/早退の回数を授業ごとに集計</li>
+              <li data-i18n="f2_c2">授業中はウィジェットからも記録</li>
+              <li data-i18n="f2_c3">その授業の課題も同じ画面に表示</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="feature-row">
+          <div class="feature-shot">
+            <div class="phone"><img src="/assets/images/en/assignments.webp" width="600" height="1304" data-i18n-alt="alt_assign" alt="期限ごとに分かれた課題の一覧" loading="lazy"></div>
+          </div>
+          <div class="feature-text yellow">
+            <div class="num" data-i18n="f3_num">03 課題</div>
+            <h3 data-i18n="f3_title">課題の期限を<br>見落とさない</h3>
+            <p data-i18n="f3_desc">課題を期限の近い順に「明日」「12月17日(木)」「2027年1月」のように分けて表示します。期限まであと何日かも色で示します。</p>
+            <ul class="checks">
+              <li data-i18n="f3_c1">期限の前日、決まった時刻に通知</li>
+              <li data-i18n="f3_c2">課題タブ・授業の画面・時間割のマス目から追加</li>
+              <li data-i18n="f3_c3">終わった課題は「完了」の一覧に移動</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="feature-row">
+          <div class="feature-shot">
+            <div class="phone"><img src="/assets/images/en/switch.webp" width="600" height="1304" data-i18n-alt="alt_switch" alt="時間割を切り替えるメニュー" loading="lazy"></div>
+            <div class="phone small"><img src="/assets/images/en/timetable-dark.webp" width="600" height="1304" data-i18n-alt="alt_dark" alt="ダークモードの時間割" loading="lazy"></div>
+          </div>
+          <div class="feature-text red">
+            <div class="num" data-i18n="f4_num">04 複数の時間割</div>
+            <h3 data-i18n="f4_title">学期ごとに<br>時間割を分けて保存</h3>
+            <p data-i18n="f4_desc">前期・後期など、時間割をいくつでも作って切り替えられます。前の学期の時間割を残したまま、新しい学期を始められます。</p>
+            <ul class="checks">
+              <li data-i18n="f4_c1">時間割の名前の変更と並べ替え</li>
+              <li data-i18n="f4_c2">時間割をファイルに書き出し、機種変更のときに読み込み</li>
+              <li data-i18n="f4_c3">表示はライト・ダーク・システムに従う、から選択</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="feature-row">
+          <div class="feature-shot">
+            <div class="phone"><img src="/assets/images/en/settings.webp" width="600" height="1304" data-i18n-alt="alt_settings" alt="時限数や機能のオンとオフを選ぶ設定の画面" loading="lazy"></div>
+          </div>
+          <div class="feature-text">
+            <div class="num" data-i18n="f5_num">05 設定</div>
+            <h3 data-i18n="f5_title">自分の大学に合わせて<br>細かく設定</h3>
+            <p data-i18n="f5_desc">時限の数と、各時限の開始・終了時刻を変えられます。使わない機能は設定でオフにして、画面をすっきりさせられます。</p>
+            <ul class="checks">
+              <li data-i18n="f5_c1">各時限の開始・終了時刻を設定</li>
+              <li data-i18n="f5_c2">出欠管理・合計単位数・課題の表示をオンとオフで切り替え</li>
+              <li data-i18n="f5_c3">今の時限の強調表示もオフにできる</li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="features">
+    <section class="section more">
       <div class="container">
-        <h3 data-i18n="feature_title">主な機能</h3>
+        <div class="section-head">
+          <h2 data-i18n="more_title">ほかにもできること</h2>
+        </div>
         <div class="feature-grid">
           <div class="feature-card">
-            <div class="icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                <line x1="16" y1="2" x2="16" y2="6"></line>
-                <line x1="8" y1="2" x2="8" y2="6"></line>
-                <line x1="3" y1="10" x2="21" y2="10"></line>
-              </svg>
-            </div>
-            <h4 data-i18n="feat1_title">見やすい時間割</h4>
-            <p data-i18n="feat1_desc">一目でわかるシンプルなデザイン。土曜授業や7限・8限の設定も自由自在です。</p>
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/></svg></div>
+            <h3 data-i18n="m1_title">ウィジェット</h3>
+            <p data-i18n="m1_desc">ホーム画面で、今日の時間割・1週間の時間割・今の授業を確かめられます。今の授業のウィジェットからは出欠も記録できます。</p>
           </div>
           <div class="feature-card">
-            <div class="icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                <polyline points="22 4 12 14.01 9 11.01"></polyline>
-              </svg>
-            </div>
-            <h4 data-i18n="feat2_title">かんたん出欠管理</h4>
-            <p data-i18n="feat2_desc">出席・欠席・遅刻をワンタップで記録。あと何回休めるか、履歴もすぐに確認できます。</p>
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+            <h3 data-i18n="m2_title">シラバスの保存</h3>
+            <p data-i18n="m2_desc">PDF のシラバスを授業ごとに添付して、アプリの中で読めます。</p>
           </div>
           <div class="feature-card">
-            <div class="icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-                <polyline points="10 9 9 9 8 9"></polyline>
-              </svg>
-            </div>
-            <h4 data-i18n="feat3_title">シラバス連携</h4>
-            <p data-i18n="feat3_desc">PDFのシラバスやメモを授業ごとに保存。必要な情報にすぐにアクセスできます。</p>
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+            <h3 data-i18n="m3_title">オンデマンド授業</h3>
+            <p data-i18n="m3_desc">曜日や時限の決まっていない授業も、時間割の下に登録できます。</p>
           </div>
           <div class="feature-card">
-            <div class="icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                <line x1="16" y1="2" x2="16" y2="6"></line>
-                <line x1="8" y1="2" x2="8" y2="6"></line>
-                <line x1="3" y1="10" x2="21" y2="10"></line>
-              </svg>
-            </div>
-            <h4 data-i18n="feat4_title">カレンダー & 課題管理</h4>
-            <p data-i18n="feat4_desc">授業と連動したカレンダーで課題や予定を管理。キャンパスライフのすべてを1か所に集約できます。</p>
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
+            <h3 data-i18n="m4_title">授業のメモ</h3>
+            <p data-i18n="m4_desc">教室・担当教員・授業コード・単位数のほか、テストの範囲などをメモに残せます。</p>
           </div>
+          <div class="feature-card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+            <h3 data-i18n="m5_title">カレンダー（Beta）</h3>
+            <p data-i18n="m5_desc">課題や予定をカレンダーで管理できます。設定でオンにすると使えます。</p>
+          </div>
+          <div class="feature-card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+            <h3 data-i18n="m6_title">登録なしで使える</h3>
+            <p data-i18n="m6_desc">アカウント登録やログインは不要です。データは端末の中に保存され、開発者に送られることはありません。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section download" id="download">
+      <div class="container">
+        <div class="download-box">
+          <img class="app-icon" src="/assets/icons/icon.png" data-i18n-alt="alt_icon" alt="UniKoma のアイコン">
+          <h2 data-i18n="dl_title">UniKoma をダウンロード</h2>
+          <p data-i18n="dl_desc">iPhone・iPad（iOS 26 以降）で使えます。すべての機能を無料で使えます。</p>
+          <div class="store-links">
+            <span class="app-store" data-i18n="app_store_badge"><a href="https://apps.apple.com/jp/app/unikoma/id6759209504"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ja-jp?releaseDate=1771372800" alt="App Storeでダウンロード"></a></span>
+          </div>
+        </div>
+        <div class="download-links">
+          <a href="/ko/support/" data-i18n="dl_support">よくある質問を見る →</a>
+          <a href="https://www.youtube.com/playlist?list=PL38gtux419A-g7C1ISZ60AiXEkoPxuw-_" target="_blank" rel="noopener" data-i18n="dl_video">使い方の動画を見る →</a>
         </div>
       </div>
     </section>
@@ -151,12 +227,15 @@
 
   <footer>
     <div class="container">
-      <p>&copy; 2026 <a href="https://yoshito.me/portfolio/">Yoshito Suzuki.</a>
-        <span data-i18n="footer_copy">All rights reserved.</span>
-      </p>
+      <div class="footer-links">
+        <a href="/ko/support/" data-i18n="nav_support">サポート</a>
+        <a href="/ko/privacy/" data-i18n="nav_privacy">プライバシー</a>
+        <a href="https://yoshito.me/apps/" data-i18n="footer_other">ほかのアプリ</a>
+      </div>
+      <p>&copy; 2026 <a href="https://yoshito.me/portfolio/">Yoshito Suzuki</a></p>
     </div>
   </footer>
-  <script src="/assets/js/script.js"></script>
+  <script src="/assets/js/script.js?v=2"></script>
 </body>
 
 </html>
